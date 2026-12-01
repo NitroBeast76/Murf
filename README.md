@@ -1,4 +1,4 @@
-﻿# Murf
+# Murf
 
 <p align="center">
   <img src="assets/murf.png" alt="Murf logo" width="120" />
@@ -29,17 +29,13 @@
 
 ## Your wallpaper has changed. Your desktop hasn't gotten the memo.
 
-Murf is a wallpaper-driven theming engine for Windows that keeps your desktop's visual identity in sync with your wallpaper.
+Murf is a wallpaper-driven theming engine for Windows.
 
-Powered by [Matugen](https://github.com/InioX/matugen) and Material You, Murf extracts a dynamic color palette from your wallpaper and injects it into your favorite applications, desktop utilities, and Windows itself.
+It uses [Matugen](https://github.com/InioX/matugen) and Material You to extract a colour palette from your wallpaper, then applies it across supported applications and parts of Windows.
 
-Change your wallpaper, and your desktop changes with it.
+That includes Windows Terminal, YASB, GlazeWM, Fastfetch and more. Instead of updating colours in several different configuration files whenever you change your wallpaper, Murf handles those updates for you.
 
-No manually editing twelve configuration files. No hunting down hexadecimal colors. No spending your evening wondering why your terminal is still blue while everything else has turned orange.
-
-Just a wallpaper. A palette. An entirely different desktop.
-
-**Your desktop, in harmony. Automatically.**
+Change the wallpaper, and Murf takes care of the rest.
 
 ## 🖼️ The Desktop, Reimagined
 
@@ -58,51 +54,39 @@ Just a wallpaper. A palette. An entirely different desktop.
   <img src="assets/demos/wallpaper-morph.gif" width="100%">
 </p>
 
-Your wallpaper changes.
-Your palette follows.
-Your desktop morphs.
+When the wallpaper changes, Murf generates a new palette and applies it to the applications you've enabled.
 
 ## ✨ Features
 
 | Feature | Description |
 |---|---|
-| 🎨 **Instant Morphing** | Detects wallpaper changes and applies the resulting palette automatically. |
-| 🛡️ **Transactional Apply** | Uses a transactional journal to restore files to their previous state if an application fails during theming. |
-| ⚡ **Zero-Config Start** | Automatically discovers supported applications using standard installation paths. |
-| 🔄 **Live Reloads** | Refreshes supported applications without unnecessarily disrupting your desktop layout. |
-| ⌨️ **Global Hotkey** | Press `Ctrl + Alt + M` to force an immediate theme re-apply. |
-| 🖥️ **System Integration** | Can update Windows accent colors and light/dark mode alongside application themes. |
-| 🧩 **Modular Adapters** | Applications can be enabled, disabled, or individually controlled. Missing applications are simply skipped. |
-| ⚙️ **Custom Paths** | Supports custom configuration paths for portable installations and unconventional dotfile setups. |
-| 📋 **Persistent Logs** | Keeps diagnostic logs locally so you can investigate problems without consulting a crystal ball. |
+| 🎨 **Automatic palette updates** | Detects wallpaper changes, generates a new palette and applies it to enabled applications. |
+| 🛡️ **Transactional apply** | Tracks file changes and can restore the previous state if a theme operation fails. |
+| ⚡ **Automatic discovery** | Looks for supported applications in their standard installation locations. |
+| 🔄 **Live reloads** | Refreshes supported applications without unnecessarily disrupting your desktop layout. |
+| ⌨️ **Global hotkey** | Press `Ctrl + Alt + M` to apply the current theme again. |
+| 🖥️ **Windows integration** | Can update Windows accent colours and light/dark mode alongside application themes. |
+| 🧩 **Application adapters** | Enable or disable each supported application independently. Applications that aren't installed are skipped. |
+| ⚙️ **Custom paths** | Set custom configuration paths for portable installations and non-standard setups. |
+| 📋 **Local logs** | Keeps diagnostic logs on your machine for troubleshooting. |
 
 ## 🖼️ How it works
 
-Murf follows a simple principle:
-
-**The wallpaper is the source of truth. Everything else follows.**
+The process starts when Murf detects a wallpaper change. It waits for the configured settling period before generating a palette, which helps avoid applying a theme while the wallpaper is still changing.
 
 <p align="center">
   <img src="assets/murf-flow.png" alt="Murf Architecture Flow" width="100%" />
 </p>
 
-Murf watches for wallpaper changes, waits for the configured settling period, and generates a fresh theme using Matugen.
+After Matugen generates the palette, Murf passes it to the relevant application adapters. Each adapter updates that application's configuration, and applications that support it are refreshed so the new colours appear immediately. Murf can also update Windows accent colours and light/dark mode.
 
-The resulting palette is then applied through Murf's application adapters. Configuration files are updated, supported applications are refreshed, and Windows system colors can be adjusted.
+Murf uses a transactional journal while applying changes. If an operation fails, the journal provides a way to restore the affected files to their previous state instead of leaving them partially updated.
 
-If an apply operation fails, Murf's transactional journal provides a rollback mechanism rather than leaving your configuration files halfway through a makeover.
-
-Because not every application supports safe live reloading, some changes take effect the next time the application starts.
-
-### The result?
-
-A desktop that doesn't merely *have* a color scheme.
-
-A desktop that **has a color scheme because of its wallpaper.**
+Live reloading depends on the application. Some changes appear immediately; others take effect the next time you start the application.
 
 ## 🧩 Supported applications
 
-Murf currently supports the following applications and Windows components.
+These are the applications and Windows components Murf currently has adapters for.
 
 | Application | What Murf does |
 |---|---|
@@ -116,28 +100,20 @@ Murf currently supports the following applications and Windows components.
 | **Chronoterm** | Updates its theme configuration. |
 | **Cava** | Updates its color configuration. |
 
-Applications that are not installed are automatically skipped.
+Applications that aren't installed are skipped.
 
 ### Live reloads vs. next-launch reloads
 
-Not every application is equally cooperative.
+Some applications can be refreshed as soon as their configuration changes. Murf currently live-reloads YASB, GlazeWM and Windows Terminal.
 
-Murf refreshes applications such as YASB, GlazeWM, and Windows Terminal without breaking your existing layout.
+Cava and Chronoterm work differently: Murf updates their configuration files, but they don't safely reload through Murf. Restart either application to see the new colours.
 
-CLI applications such as Cava and Chronoterm cannot be safely live-reloaded through Murf.
-
-Their configuration files are updated immediately, but the new colors appear the next time you launch them.
-
-In other words:
-
-- **Live-reload applications:** change wallpaper → theme updates → application refreshes.
-- **CLI applications:** change wallpaper → configuration updates → restart application → new theme.
-
-No mysterious failures. Just applications having different opinions about what constitutes a reload.
+- **Live-reload applications:** Murf updates the configuration and refreshes the application.
+- **Other applications:** Murf updates the configuration; the new theme appears the next time you launch the application.
 
 ## 🚀 Installation
 
-Getting Murf running is deliberately uncomplicated.
+You can install Murf from the latest GitHub release. It runs as a Windows application in the system tray.
 
 ### 1. Download Murf
 
@@ -145,7 +121,7 @@ Head to the [Releases page](https://github.com/NitroBeast76/Murf/releases) and d
 
 ### 2. Give it a permanent home
 
-Place the executable somewhere convenient and permanent.
+Move the executable to a folder where you plan to keep it.
 
 For example:
 
@@ -153,7 +129,7 @@ For example:
 C:\Users\YourName\Tools\Murf\
 ```
 
-Avoid temporary folders or locations you regularly clean out.
+Use a location that won't be cleared out by a cleanup tool or routine maintenance.
 
 ### 3. Launch Murf
 
@@ -167,11 +143,7 @@ Right-click the Murf tray icon and select:
 
 **Start at login**
 
-Your wallpaper-driven theming will now be available whenever you sign in.
-
-That's it.
-
-No elaborate installation ritual. No summoning circles. No registry archaeology.
+Murf will now start automatically when you sign in to Windows.
 
 ## ⚙️ Configuration
 
@@ -181,15 +153,15 @@ Murf generates its configuration file automatically on first run.
 %APPDATA%\Murf\murf.toml
 ```
 
-The configuration is heavily commented, so you can inspect the available settings directly.
+The generated file includes comments describing the available settings. You can edit it directly to change how Murf handles each application.
 
-You don't need to configure every adapter. Murf automatically skips applications that aren't installed.
+You don't have to configure every adapter. Murf skips applications that aren't installed.
 
 ### Custom application paths
 
-Murf discovers applications through their standard installation locations.
+By default, Murf checks the usual installation locations for each supported application.
 
-If you use portable applications, custom dotfile directories, or simply prefer keeping your configuration somewhere else, you can specify custom paths.
+If an application is portable or you keep its configuration somewhere else, set a custom path in `murf.toml`.
 
 #### YASB
 
@@ -225,7 +197,7 @@ enabled = true
 
 Set an application's `enabled` value to `false` to stop Murf from applying themes to it.
 
-This is particularly useful if you prefer manually managing one application's colors while allowing everything else to remain dynamic.
+This lets you keep control of one application's colours without turning off automatic theming for the rest.
 
 ### Adjusting morph speed
 
@@ -248,9 +220,7 @@ If you're using animated wallpapers or a wallpaper application that updates imag
 
 ### Custom Fastfetch ASCII art
 
-The default logo is not sacred.
-
-If you'd rather have an ASCII rendition of your favorite character, monument, or questionable architectural decision, Murf supports custom Fastfetch logo sources.
+You can also use your own ASCII art in Fastfetch. Set `logo_source` to the path of a text file containing the art you want to display.
 
 ```toml
 [apps.fastfetch]
@@ -258,17 +228,13 @@ enabled = true
 logo_source = "C:\\Users\\YourName\\my-ascii-art.txt"
 ```
 
-Create a `.txt` file containing your ASCII art and point `logo_source` to it.
-
-Remember to escape Windows path separators.
-
-Your terminal. Your logo. Your unnecessarily elaborate ASCII masterpiece.
+Create the `.txt` file, then set `logo_source` to its path. As with the other Windows paths in this file, use double backslashes in TOML strings.
 
 ## 🛠️ Application setup
 
-Murf can manage the color palette, but some applications still require a little initial configuration.
+Murf updates application colours, but a few applications need a small amount of setup before their configuration can use the generated palette.
 
-The `examples/` directory contains ready-to-use configuration snippets.
+You can find example snippets for these applications in the `examples/` directory.
 
 ### PowerShell Profile
 
@@ -280,7 +246,7 @@ examples/profile.ps1
 
 into your PowerShell profile.
 
-This ensures Fastfetch and Starship use Murf's generated configurations.
+This connects your PowerShell profile to the configurations generated by Murf for Fastfetch and Starship.
 
 ### YASB
 
@@ -292,7 +258,7 @@ examples/yasb-styles.css
 
 into your YASB `styles.css`.
 
-The example replaces hardcoded colors with dynamic variables, allowing Murf's palette to propagate throughout the status bar.
+The example uses dynamic variables instead of fixed colours, so YASB can pick up the palette Murf generates.
 
 ### GlazeWM
 
@@ -308,13 +274,11 @@ Pay attention to the `*murf_primary` anchor.
 
 Murf automatically injects the corresponding anchor definitions at the top of the configuration file.
 
-This allows GlazeWM's window effects to follow the generated palette rather than remain permanently attached to one color scheme.
+With these anchors in place, GlazeWM's window effects can use the colours generated by Murf instead of staying tied to a fixed palette.
 
 ## 🎮 Usage
 
-Once Murf is running, most of the time you can simply forget it exists.
-
-Which is, frankly, the point.
+Once Murf is running, it watches for wallpaper changes in the background. You can manage it from the system tray whenever you need to pause it, apply a theme manually or change which adapters are enabled.
 
 ### System tray
 
@@ -336,7 +300,7 @@ Ctrl + Alt + M
 
 Forces an immediate theme re-apply.
 
-Useful when an application refuses to cooperate, a configuration has been manually edited, or you simply want to see the current palette applied again.
+Use this after manually editing a configuration file or when you want Murf to apply the current palette again.
 
 ### Logs
 
@@ -358,15 +322,11 @@ Then check whether the application is using a standard installation path or requ
 
 Finally, verify that its configuration contains the Murf-compatible theme variables or configuration blocks.
 
-Murf can update configuration files, but it cannot magically replace every hardcoded color in an arbitrary application configuration.
+Murf updates the configuration files and theme variables supported by its adapters. It won't automatically replace arbitrary hardcoded colours in a configuration that hasn't been set up to work with Murf.
 
 ### My terminal changed colors, but Cava didn't.
 
-That's expected.
-
-Cava cannot safely live-reload through Murf.
-
-Its configuration has been updated, but the new colors will appear the next time you launch it.
+Cava doesn't currently support the live reload Murf uses. Murf has updated its configuration, but you'll need to restart Cava before the new colours appear.
 
 ### My wallpaper changed, but the theme didn't.
 
@@ -380,19 +340,11 @@ Try the following:
 
 ### I changed a configuration file, and now something looks wrong.
 
-Murf's transactional journal is designed to restore files to their previous state when an apply operation fails.
-
-For manual configuration changes, however, keep a backup of your files before making substantial edits.
-
-A rollback mechanism is excellent.
-
-A backup is still excellent.
+If a theme operation fails, Murf's transactional journal can restore files changed during that operation. This doesn't replace backups for edits you make yourself, so keep copies of important configuration files before making substantial manual changes.
 
 ## 🧹 Uninstallation
 
-Leaving the dynamic theming lifestyle?
-
-No hard feelings.
+To remove Murf, quit the application and delete its executable. You can also remove its configuration and log folders if you no longer need them.
 
 ### 1. Quit Murf
 
@@ -423,19 +375,13 @@ Your applications will continue functioning without Murf; they simply stop recei
 
 ## 🧠 Philosophy
 
-Murf exists because desktop customization should be more than a collection of disconnected configuration files.
+Murf started with a simple idea: I wanted my Windows desktop to change its colours whenever I changed my wallpaper.
 
-A wallpaper is often the visual foundation of a desktop. Yet the applications surrounding it traditionally require manual work to maintain a coherent appearance.
+I was already customizing applications like Windows Terminal, YASB and GlazeWM, but keeping their colours consistent meant maintaining several different configuration files. Every wallpaper change could mean more manual edits.
 
-Murf closes that gap.
+I wanted to automate that process, so I started building Murf.
 
-It brings wallpaper-driven color generation and application theming into one automated workflow, allowing the desktop to adapt naturally as its visual identity changes.
-
-**Less configuration maintenance. More actual customization.**
-
-Or, put another way:
-
-> Spend your time making your desktop beautiful, not making twelve applications agree on what beautiful means.
+The goal is to make wallpaper-driven theming work across as much of the Windows desktop as possible, without having to update every application by hand. There's still more I'd like to add and improve, but that's the idea behind the project.
 
 ## 🧱 Built with
 
@@ -451,7 +397,7 @@ Or, put another way:
   </a>
 </p>
 
-Murf is built in Rust and powered by Matugen's Material You color generation.
+Murf is written in Rust and uses [Matugen](https://github.com/InioX/matugen) to generate its Material You colour palettes.
 
 ## 📜 License
 
@@ -459,9 +405,7 @@ See the repository's `LICENSE` file for licensing information.
 
 ## ⭐ Support the project
 
-If Murf makes your desktop a little more enjoyable, consider giving the repository a star.
-
-It costs nothing, takes a second, and makes the project a little easier for other Windows customization enthusiasts to discover.
+If you find Murf useful, consider starring the repository. It helps others who are interested in Windows customization find the project.
 
 [⭐ Star Murf on GitHub](https://github.com/NitroBeast76/Murf)
 
