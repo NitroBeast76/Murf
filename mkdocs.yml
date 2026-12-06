@@ -7,49 +7,73 @@ repo_name: NitroBeast76/Murf
 repo_url: https://github.com/NitroBeast76/Murf
 edit_uri: edit/main/docs/
 
-extra:
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/NitroBeast76/Murf
-      name: Murf on GitHub
-
 theme:
   name: material
   logo: assets/murf.png
   favicon: assets/murf.png
+  font:
+    text: Inter
+    code: JetBrains Mono
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
   palette:
-    # Light mode
+    # Colors come from docs/stylesheets/extra.css so the whole site can
+    # follow the wallpaper picker on the home page.
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: deep orange
-      accent: orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    # Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: deep orange
-      accent: orange
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
-        name: Switch to system preference
+        name: Switch to light mode
+
+plugins:
+  - search
+
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Configuration: configuration.md
   - Adapters: adapters.md
   - Themes: themes.md
-  - Matugen Contract: matugen-contract.md 
+  - Matugen Contract: matugen-contract.md
   - FAQ: faq.md
 
 markdown_extensions:
   - admonition
-  - pymdownx.highlight
-  - pymdownx.superfences
-  - pymdownx.tabbed
+  - attr_list
+  - md_in_html
   - toc:
       permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NitroBeast76/Murf
+      name: Murf on GitHub
 
 extra_css:
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/murf-palette.js
