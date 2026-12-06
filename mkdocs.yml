@@ -7,35 +7,40 @@ repo_name: NitroBeast76/Murf
 repo_url: https://github.com/NitroBeast76/Murf
 edit_uri: edit/main/docs/
 
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/NitroBeast76/Murf
+      name: Murf on GitHub
+
 theme:
   name: material
-  features:
-    - navigation.tabs
-    - navigation.sections
-    - navigation.top
-    - search.suggest
-    - search.highlight
-    - content.code.copy
+  logo: assets/murf.png
+  favicon: assets/murf.png
   palette:
+    # Light mode
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: indigo
+      primary: deep orange
+      accent: orange
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
+    # Dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: indigo
+      primary: deep orange
+      accent: orange
       toggle:
         icon: material/brightness-4
         name: Switch to system preference
-
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Configuration: configuration.md
   - Adapters: adapters.md
   - Themes: themes.md
+  - Matugen Contract: matugen-contract.md 
   - FAQ: faq.md
 
 markdown_extensions:
@@ -45,3 +50,6 @@ markdown_extensions:
   - pymdownx.tabbed
   - toc:
       permalink: true
+
+extra_css:
+  - stylesheets/extra.css
