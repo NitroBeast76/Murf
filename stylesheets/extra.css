@@ -1,0 +1,442 @@
+/* ==========================================================================
+   Murf docs theme
+   Fonts (Inter + JetBrains Mono) are set in mkdocs.yml.
+   Idea: the docs behave like the product. Pick a wallpaper on the home page
+   and every accent on the site morphs to its palette.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Palette tokens (registered so colors can animate)
+   -------------------------------------------------------------------------- */
+@property --murf-accent      { syntax: "<color>"; inherits: true; initial-value: #d69e36; }
+@property --murf-accent-soft { syntax: "<color>"; inherits: true; initial-value: #e5b85c; }
+@property --murf-accent-deep { syntax: "<color>"; inherits: true; initial-value: #8a5d00; }
+
+:root {
+  --murf-accent: #d69e36;       /* fills, borders, glows */
+  --murf-accent-soft: #e5b85c;  /* text on dark backgrounds */
+  --murf-accent-deep: #8a5d00;  /* text on light backgrounds */
+  --murf-ink: #16161e;
+  --murf-surface: #1e1e2e;
+  --murf-slate: #657286;
+
+  transition:
+    --murf-accent 0.7s ease,
+    --murf-accent-soft 0.7s ease,
+    --murf-accent-deep 0.7s ease;
+}
+
+:root[data-murf-palette="tide"] {
+  --murf-accent: #3fb8af;
+  --murf-accent-soft: #6fd3cb;
+  --murf-accent-deep: #0c6f69;
+}
+:root[data-murf-palette="dusk"] {
+  --murf-accent: #e0607e;
+  --murf-accent-soft: #ee8aa0;
+  --murf-accent-deep: #b0244b;
+}
+:root[data-murf-palette="nebula"] {
+  --murf-accent: #8f7cf0;
+  --murf-accent-soft: #b0a3f5;
+  --murf-accent-deep: #5240cc;
+}
+
+/* --------------------------------------------------------------------------
+   Color schemes
+   -------------------------------------------------------------------------- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #fafafb;
+  --md-code-bg-color: #f1f0ee;
+  --md-primary-fg-color: var(--murf-ink);
+  --md-primary-fg-color--light: var(--murf-surface);
+  --md-primary-fg-color--dark: #0f0f15;
+  --md-primary-bg-color: #f4f2ee;
+  --md-primary-bg-color--light: rgba(244, 242, 238, 0.7);
+  --md-accent-fg-color: var(--murf-accent-deep);
+  --md-typeset-a-color: var(--murf-accent-deep);
+
+  --murf-accent-text: var(--murf-accent-deep);
+  --murf-card: #ffffff;
+  --murf-line: rgba(22, 22, 30, 0.1);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: var(--murf-ink);
+  --md-code-bg-color: #1b1b28;
+  --md-primary-fg-color: #0f0f15;
+  --md-primary-fg-color--light: var(--murf-surface);
+  --md-primary-fg-color--dark: #0a0a10;
+  --md-primary-bg-color: #f4f2ee;
+  --md-primary-bg-color--light: rgba(244, 242, 238, 0.7);
+  --md-accent-fg-color: var(--murf-accent-soft);
+  --md-typeset-a-color: var(--murf-accent-soft);
+
+  --murf-accent-text: var(--murf-accent-soft);
+  --murf-card: var(--murf-surface);
+  --murf-line: rgba(255, 255, 255, 0.08);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--murf-accent) 35%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Header & navigation
+   -------------------------------------------------------------------------- */
+.md-header {
+  box-shadow: 0 2px 0 var(--murf-accent);
+}
+
+.md-header__title {
+  font-weight: 600;
+}
+
+.md-tabs__link {
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Typography
+   -------------------------------------------------------------------------- */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  letter-spacing: -0.015em;
+}
+
+.md-typeset h1 {
+  font-weight: 700;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h2 {
+  font-weight: 650;
+}
+
+.md-typeset blockquote {
+  margin: 2rem 0;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 3px solid var(--murf-accent);
+  color: inherit;
+  font-size: 1.05rem;
+}
+
+.md-typeset blockquote p {
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Hero (home page)
+   -------------------------------------------------------------------------- */
+.md-typeset .murf-hero {
+  margin: 0 0 3rem;
+  padding: clamp(1.75rem, 5vw, 3.5rem);
+  border-radius: 20px;
+  border: 1px solid var(--murf-line);
+  background:
+    radial-gradient(
+      90% 130% at 0% 0%,
+      color-mix(in srgb, var(--murf-accent) 26%, transparent),
+      transparent 65%
+    ),
+    var(--murf-card);
+}
+
+.md-typeset .murf-hero__logo {
+  width: 64px;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+.md-typeset .murf-hero h1 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 5.2vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.md-typeset .murf-hero p {
+  max-width: 54ch;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+/* Wallpaper picker */
+.murf-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 1.75rem 0;
+}
+
+.murf-picker__label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.murf-swatches {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.murf-swatch {
+  width: 4rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--murf-line);
+  border-radius: 10px;
+  cursor: pointer;
+  background: var(--murf-slate);
+  transition: transform 0.15s ease, outline-offset 0.15s ease;
+}
+
+.murf-swatch[data-palette="amber"]  { background: linear-gradient(135deg, #f3c26b, #d69e36 50%, #6b4a12); }
+.murf-swatch[data-palette="tide"]   { background: linear-gradient(135deg, #8ee6dd, #3fb8af 50%, #123f45); }
+.murf-swatch[data-palette="dusk"]   { background: linear-gradient(135deg, #f5a1b4, #e0607e 50%, #4a1830); }
+.murf-swatch[data-palette="nebula"] { background: linear-gradient(135deg, #c4b9ff, #8f7cf0 50%, #241c5c); }
+
+.murf-swatch:hover {
+  transform: scale(1.06);
+}
+
+.murf-swatch[aria-pressed="true"] {
+  outline: 2px solid var(--murf-accent);
+  outline-offset: 3px;
+}
+
+.murf-swatch:focus-visible {
+  outline: 2px solid var(--md-default-fg-color);
+  outline-offset: 3px;
+}
+
+.murf-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.md-typeset .murf-badges img {
+  height: 28px;
+  width: auto;
+}
+
+/* --------------------------------------------------------------------------
+   Screenshots
+   -------------------------------------------------------------------------- */
+.md-typeset .murf-shot {
+  margin: 0;
+}
+
+.md-typeset .murf-shot img {
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--murf-line);
+  box-shadow: 0 30px 70px -35px var(--murf-accent);
+}
+
+.murf-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 44.9375em) {
+  .murf-duo {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   How it works: a real sequence, so the numbering earns its place
+   -------------------------------------------------------------------------- */
+.md-typeset ol.murf-flow {
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.md-typeset .murf-flow li {
+  margin: 0;
+  padding-top: 0.9rem;
+  border-top: 3px solid var(--murf-accent);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* The accent builds up across the steps, like a palette emerging. */
+.murf-flow li:nth-child(1) { border-top-color: color-mix(in srgb, var(--murf-accent) 35%, transparent); }
+.murf-flow li:nth-child(2) { border-top-color: color-mix(in srgb, var(--murf-accent) 70%, transparent); }
+
+.murf-flow li::before {
+  counter-increment: step;
+  content: counter(step);
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--murf-accent-text);
+  font-family: var(--md-code-font-family);
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation cards
+   -------------------------------------------------------------------------- */
+.murf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.md-typeset a.murf-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  border-radius: 14px;
+  border: 1px solid var(--murf-line);
+  border-top: 4px solid var(--tone, var(--murf-accent));
+  background-color: var(--murf-card);
+  color: inherit;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Each card takes a different tone of the current palette. */
+.murf-grid .murf-card:nth-child(1) { --tone: var(--murf-accent); }
+.murf-grid .murf-card:nth-child(2) { --tone: color-mix(in oklab, var(--murf-accent), white 35%); }
+.murf-grid .murf-card:nth-child(3) { --tone: color-mix(in oklab, var(--murf-accent), black 30%); }
+.murf-grid .murf-card:nth-child(4) { --tone: color-mix(in oklab, var(--murf-accent) 55%, var(--murf-slate)); }
+
+.md-typeset a.murf-card:hover {
+  color: inherit;
+  border-color: var(--murf-accent);
+  border-top-color: var(--tone, var(--murf-accent));
+  background-color: color-mix(in srgb, var(--murf-accent) 8%, var(--murf-card));
+}
+
+.md-typeset a.murf-card:focus-visible {
+  outline: 2px solid var(--murf-accent);
+  outline-offset: 3px;
+}
+
+.md-typeset .murf-card h3 {
+  margin: 0;
+  border-bottom: none;
+  color: var(--murf-accent-text);
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.md-typeset .murf-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+/* --------------------------------------------------------------------------
+   Tables, code, admonitions
+   -------------------------------------------------------------------------- */
+.md-typeset table:not([class]) {
+  border: 1px solid var(--murf-line);
+  border-radius: 12px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: color-mix(in srgb, var(--murf-accent) 14%, transparent);
+  color: var(--md-default-fg-color);
+  font-weight: 600;
+}
+
+.md-typeset pre > code {
+  border-radius: 10px;
+}
+
+.md-typeset :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+  background-color: color-mix(in srgb, var(--murf-accent) 12%, transparent);
+  font-size: 0.85em;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Notes follow the palette; warnings, tips and dangers keep their own colors. */
+.md-typeset .admonition.note,
+.md-typeset details.note {
+  border-color: var(--murf-accent);
+}
+
+.md-typeset .note > .admonition-title,
+.md-typeset .note > summary {
+  background-color: color-mix(in srgb, var(--murf-accent) 14%, transparent);
+}
+
+.md-typeset .note > .admonition-title::before,
+.md-typeset .note > summary::before {
+  background-color: var(--murf-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Closing tagline
+   -------------------------------------------------------------------------- */
+.md-typeset .murf-close {
+  margin: 3.5rem 0 1rem;
+  text-align: center;
+}
+
+.md-typeset .murf-close p {
+  margin: 0.35rem 0;
+}
+
+.murf-strip {
+  height: 6px;
+  max-width: 14rem;
+  margin: 0 auto 1.25rem;
+  border-radius: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--murf-accent-soft),
+    var(--murf-accent),
+    var(--murf-accent-deep)
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    transition: none;
+  }
+  .murf-swatch,
+  .md-typeset a.murf-card {
+    transition: none;
+  }
+  .murf-swatch:hover {
+    transform: none;
+  }
+}
